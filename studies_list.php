@@ -1,8 +1,18 @@
-<!-- STUDIES: List / READ -->
+<!-- STUDIES: List / READ --> 
 <?php
 $obj_studies = new Studies();
 $rs          = $obj_studies->index();
 ?>
+
+<style>
+.img-sekolah {
+  width: 65px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+</style>
+
 <div class="d-flex justify-content-between align-items-center mb-3">
   <h3><i class="bi bi-journal-bookmark text-primary me-2"></i>Riwayat Pendidikan</h3>
   <?php if (isset($_SESSION['MEMBER'])): ?>
@@ -37,24 +47,45 @@ $rs          = $obj_studies->index();
         ?>
         <tr>
           <td class="text-center"><?= $no++ ?></td>
+
+          <!-- FOTO -->
           <td>
             <?php
             $foto = $row['foto_sekolah'];
-            $path = 'uploads/foto_sekolah/' . $foto;
-            if ($foto && file_exists($path)):
+
+            // PRIORITAS 1: kalau ada upload dari database
+            if ($foto && file_exists('uploads/foto_sekolah/' . $foto)) {
+                $path = 'uploads/foto_sekolah/' . $foto;
+            } else {
+                // PRIORITAS 2: pakai default berdasarkan jenjang
+                $level = strtolower($row['nama_level']);
+
+                if ($level == 'sd') {
+                    $path = 'images/sd.jpeg';
+                } elseif ($level == 'smp') {
+                    $path = 'images/smp.jpeg';
+                } elseif ($level == 'smk') {
+                    $path = 'images/smk.jpeg';
+                } elseif ($level == 's1') {
+                    $path = 'images/nf.jpeg';
+                } elseif ($level == 's2') {
+                    $path = 'images/ui.jpeg';
+                } elseif ($level == 'tk') {
+                    $path = 'images/tk.jpeg';
+                } else {
+                    $path = 'images/default.jpeg'; // opsim
+                }
+            }
             ?>
-              <img src="<?= $path ?>" class="img-sekolah" alt="foto">
-            <?php else: ?>
-              <div class="bg-light d-flex align-items-center justify-content-center rounded"
-                   style="width:65px;height:50px;">
-                <i class="bi bi-building text-muted fs-4"></i>
-              </div>
-            <?php endif; ?>
+            <img src="<?= $path ?>" class="img-sekolah" alt="foto">
           </td>
+
           <td><strong><?= htmlspecialchars($row['nama']) ?></strong></td>
+
           <td class="text-center">
             <span class="badge bg-primary"><?= htmlspecialchars($row['nama_level']) ?></span>
           </td>
+
           <td class="text-center">
             <?php if ($row['tahun_lulus']): ?>
               <span class="badge bg-success"><?= $row['tahun_lulus'] ?></span>
@@ -62,7 +93,11 @@ $rs          = $obj_studies->index();
               <span class="badge bg-warning text-dark">Aktif</span>
             <?php endif; ?>
           </td>
-          <td><small class="text-muted"><?= htmlspecialchars($row['keterangan'] ?? '-') ?></small></td>
+
+          <td>
+            <small class="text-muted"><?= htmlspecialchars($row['keterangan'] ?? '-') ?></small>
+          </td>
+
           <?php if (isset($_SESSION['MEMBER'])): ?>
           <td class="text-center">
             <a href="index.php?hal=studies_edit&id=<?= $row['id'] ?>"
@@ -78,13 +113,16 @@ $rs          = $obj_studies->index();
           <?php endif; ?>
         </tr>
         <?php endforeach; ?>
+
         <?php if (!$ada): ?>
         <tr>
           <td colspan="<?= isset($_SESSION['MEMBER']) ? 7 : 6 ?>" class="text-center text-muted py-4">
-            <i class="bi bi-inbox fs-2 d-block mb-2"></i>Belum ada data riwayat studi.
+            <i class="bi bi-inbox fs-2 d-block mb-2"></i>
+            Belum ada data riwayat studi.
           </td>
         </tr>
         <?php endif; ?>
+
       </tbody>
     </table>
   </div>
