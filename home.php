@@ -1,95 +1,202 @@
-<!-- HOME: Card Horizontal Bootstrap -->
-<h3 class="mb-4"><i class="bi bi-house-fill text-primary me-2"></i>Selamat Datang!</h3>
 
-<!-- Card Horizontal Profile -->
-<div class="card mb-4 shadow-sm">
-  <div class="row g-0">
-    <div class="col-md-4">
-      <img src="https://drive.google.com/thumbnail?id=1uhav9zhWmgr4__OvttNJj76zywj1I4BZ&sz=w1000"
-     class="img-fluid rounded-start h-100"
-     style="object-fit:cover; max-height:320px;"
-     alt="Foto Profil">
-    </div>
-    <div class="col-md-8">
-      <div class="card-body">
-        <h4 class="card-title text-primary">
-          <i class="bi bi-person-circle me-2"></i>Mufarid adnan
-        </h4>
-        <h6 class="text-muted mb-3">Mahasiswa Sistem Informasi &bull; Angkatan 2025</h6>
-        <p class="card-text">
-          Halo! Perkenalkan nama saya <strong>Mufarid adnan</strong>, mahasiswa aktif prodi
-          Sistem Informasi. Saya sangat tertarik di bidang pengembangan web, pemrograman,
-          dan teknologi informasi. Saya selalu berusaha untuk terus belajar dan berkembang
-          agar bisa berkontribusi lebih besar di dunia IT.
-        </p>
-        <hr>
-        <div class="row g-2">
-          <div class="col-sm-6">
-            <small>
-              <i class="bi bi-geo-alt-fill text-danger me-1"></i>
-              <strong>Lokasi:</strong> Bogor, Jawa Barat
-            </small>
-          </div>
-          <div class="col-sm-6">
-            <small>
-              <i class="bi bi-calendar-fill text-info me-1"></i>
-              <strong>Lahir:</strong> 14 Maret 2006
-            </small>
-          </div>
-          <div class="col-sm-6">
-            <small>
-              <i class="bi bi-envelope-fill text-success me-1"></i>
-              <strong>Email:</strong> faridadnan3080@email.com
-            </small>
-          </div>
-          <div class="col-sm-6">
-            <small>
-              <i class="bi bi-mortarboard-fill text-warning me-1"></i>
-              <strong>Prodi:</strong> Sistem Informasi
-            </small>
-          </div>
-        </div>
-        <div class="mt-3">
-          <span class="badge bg-primary me-1">PHP</span>
-          <span class="badge bg-success me-1">MySQL</span>
-          <span class="badge bg-info text-dark me-1">HTML/CSS</span>
-          <span class="badge bg-warning text-dark me-1">Laravel</span>
-          <span class="badge bg-danger me-1">JavaScript</span>
-        </div>
-      </div>
-      <div class="card-footer bg-transparent text-muted">
-      </div>
-    </div>
-  </div>
-</div>
+<style>
 
-<!-- Skill Cards -->
-<div class="row g-3">
-  <div class="col-md-4">
-    <div class="card text-center border-primary h-100">
-      <div class="card-body">
-        <i class="bi bi-code-slash display-5 text-primary"></i>
-        <h6 class="card-title mt-2">Web Development</h6>
-        <p class="card-text small text-muted">PHP, HTML, CSS, JavaScript,Laravel, Bootstrap</p>
-      </div>
+body {
+  background-color: #0d1117 !important;
+  color: #e6edf3;
+}
+
+.hm-root {
+  background: radial-gradient(circle at top, #161b22, #0d1117);
+  min-height: 100vh;
+  padding: 25px;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.hm-hero {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  padding: 40px;
+  background: #161b22;
+  border-radius: 14px;
+  border: 1px solid #30363d;
+  margin-bottom: 30px;
+}
+
+.hm-hero img {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #58a6ff;
+}
+
+.hm-hero h1 {
+  font-size: 2rem;
+  margin-bottom: 5px;
+}
+
+.hm-hero p {
+  color: #8b949e;
+  margin-bottom: 15px;
+}
+
+/* button */
+.hm-btn {
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid #30363d;
+  text-decoration: none;
+  color: #e6edf3;
+  margin-right: 10px;
+  transition: 0.3s;
+}
+
+.hm-btn.primary {
+  background: #58a6ff;
+  color: #000;
+  font-weight: bold;
+}
+
+.hm-btn:hover {
+  opacity: 0.8;
+}
+
+/* title */
+.hm-section-title {
+  font-weight: 700;
+  margin: 25px 0 15px;
+  font-size: 1.2rem;
+}
+
+/* skil */
+.hm-skill {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.hm-skill span {
+  background: #21262d;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+}
+
+/* project */
+.hm-project-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 15px;
+}
+
+.hm-project {
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 14px;
+  padding: 15px;
+  transition: 0.3s;
+}
+
+.hm-project:hover {
+  transform: translateY(-5px);
+  border-color: #58a6ff;
+}
+
+.hm-project h4 {
+  font-size: 1rem;
+  margin-bottom: 8px;
+}
+
+.hm-project p {
+  font-size: 0.8rem;
+  color: #8b949e;
+}
+
+.hm-project a {
+  font-size: 0.8rem;
+  color: #58a6ff;
+  text-decoration: none;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .hm-hero {flex-direction: column; text-align:center;}
+  .hm-project-grid {grid-template-columns:1fr;}
+}
+
+</style>
+
+<div class="hm-root">
+
+  <!-- HERO -->
+  <div class="hm-hero">
+    <img src="images/gue.jpg">
+
+    <div>
+      <h1>Mufarid Adnan</h1>
+      <p>Web Developer • Sistem Informasi</p>
+
+      <p>
+        Saya adalah Web Developer yang fokus pada pengembangan aplikasi berbasis web 
+        menggunakan PHP & Laravel. Berpengalaman membangun sistem carwash, 
+        arsip nasabah, dan aplikasi scoreboard.
+      </p>
+
+      <a href="https://portofoliofarid.vercel.app/" class="hm-btn primary" target="_blank">
+        my portfolio
+      </a>
+      <a href="https://github.com/mhmmfarid" class="hm-btn" target="_blank">
+        GitHub
+      </a>
     </div>
   </div>
-  <div class="col-md-4">
-    <div class="card text-center border-success h-100">
-      <div class="card-body">
-        <i class="bi bi-database-fill display-5 text-success"></i>
-        <h6 class="card-title mt-2">Database</h6>
-        <p class="card-text small text-muted">MySQL, PostgreeSQL, MongoDB</p>
-      </div>
-    </div>
+
+  <!-- SKILLS -->
+  <div class="hm-section-title">Skills</div>
+  <div class="hm-skill">
+    <span>PHP</span>
+    <span>Laravel</span>
+    <span>JavaScript</span>
+    <span>MySQL</span>
+    <span>Bootstrap</span>
   </div>
-  <div class="col-md-4">
-    <div class="card text-center border-warning h-100">
-      <div class="card-body">
-        <i class="bi bi-people-fill display-5 text-warning"></i>
-        <h6 class="card-title mt-2">Teamwork</h6>
-        <p class="card-text small text-muted">Kolaborasi tim, komunikasi, adaptif</p>
-      </div>
+
+  <!-- PROJECT -->
+  <div class="hm-section-title">Featured Projects</div>
+  <div class="hm-project-grid">
+
+    <div class="hm-project">
+      <h4>Telkom Project</h4>
+      <p>Aplikasi berbasis web untuk kebutuhan Telkom.</p>
+      <a href="https://github.com/mhmmfarid/ptelkm" target="_blank">View Project →</a>
     </div>
+
+    <div class="hm-project">
+      <h4>Carwash System</h4>
+      <p>Sistem manajemen carwash berbasis web.</p>
+      <a href="https://github.com/mhmmfarid/carwash" target="_blank">View Project →</a>
+    </div>
+
+    <div class="hm-project">
+      <h4>Arsip Nasabah</h4>
+      <p>Aplikasi pengarsipan berkas nasabah.</p>
+      <a href="https://github.com/mhmmfarid/bri_arsip" target="_blank">View Project →</a>
+    </div>
+
+    <div class="hm-project">
+      <h4>Astro Cup</h4>
+      <p>Papan skor & random team generator.</p>
+      <a href="https://github.com/mhmmfarid/cup" target="_blank">View Project →</a>
+    </div>
+
+    <div class="hm-project">
+      <h4>Landing Page UMKM</h4>
+      <p>Website landing page bisnis UMKM.</p>
+      <a href="https://github.com/mhmmfarid/lezato" target="_blank">View Project →</a>
+    </div>
+
   </div>
+
 </div>

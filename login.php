@@ -11,7 +11,6 @@ if (isset($_SESSION['MEMBER'])) {
   <div class="card login-card border-0 shadow-sm">
     
     <div class="card-body p-4">
-      
       <h4 class="text-center fw-semibold mb-3">Login</h4>
       <p class="text-center text-muted small mb-4">
         Masuk untuk melanjutkan

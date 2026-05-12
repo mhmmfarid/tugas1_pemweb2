@@ -1,4 +1,3 @@
-<!-- STUDIES: Form Edit (UPDATE) -->
 <?php
 if (!isset($_SESSION['MEMBER'])) {
     echo '<div class="alert alert-danger"><i class="bi bi-lock me-2"></i>Anda harus <a href="index.php?hal=login">login</a> terlebih dahulu.</div>';
